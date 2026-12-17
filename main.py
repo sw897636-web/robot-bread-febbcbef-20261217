@@ -204,19 +204,19 @@ def background():
         col = bytes(int(PEACH_T[i] + (PEACH_B[i] - PEACH_T[i]) * t) for i in range(3))
         row = py * W * 3
         canvas[row:row + W * 3] = col * W
-    # arched window behind the hero
-    ellipse(512, 352, 330, 216, (240, 190, 140))
-    rect(182, 352, 842, 720, (240, 190, 140))
+    # arched window behind the hero, kept very quiet
+    ellipse(512, 352, 330, 216, (244, 206, 164))
+    rect(182, 352, 842, 720, (244, 206, 164))
     ellipse(512, 352, 312, 200, WINDOW)
     rect(200, 352, 824, 712, WINDOW)
-    circle(676, 300, 54, (255, 214, 120), 0.8)
-    capsule(512, 160, 512, 712, 7, (240, 190, 140), 0.8)
-    capsule(205, 430, 820, 430, 7, (240, 190, 140), 0.8)
-    # hanging utensils, low contrast, at the edges
+    circle(676, 300, 54, (255, 220, 140), 0.5)
+    capsule(512, 160, 512, 712, 6, (244, 206, 164), 0.55)
+    capsule(205, 430, 820, 430, 6, (244, 206, 164), 0.55)
+    # hanging utensils, barely-there silhouettes at the edges
     for x, flip in ((96, 1), (928, -1)):
-        capsule(x, 150, x, 300, 9, (196, 138, 96), 0.75)
-        ellipse(x, 348, 34, 52, (196, 138, 96), 0.75)
-        ellipse(x, 348, 22, 38, (222, 170, 124), 0.75)
+        capsule(x, 150, x, 300, 9, (206, 158, 116), 0.42)
+        ellipse(x, 348, 34, 52, (206, 158, 116), 0.42)
+        ellipse(x, 348, 22, 38, (230, 188, 144), 0.42)
     # counter
     rect(0, 812, 1024, 1024, WOOD)
     rect(0, 812, 1024, 838, (198, 138, 88))
@@ -230,30 +230,30 @@ def background():
 
 
 def props():
-    # huge mixing bowl, left
-    ellipse(148, 872, 150, 30, (120, 72, 44), 0.35)
-    ellipse(148, 790, 158, 104, TEAL_XD)
-    ellipse(148, 782, 158, 104, TEAL_D)
-    ellipse(148, 724, 158, 44, TEAL_XD)
+    # huge mixing bowl, left, muted so the hero pops
+    ellipse(148, 872, 150, 30, (120, 72, 44), 0.28)
+    ellipse(148, 790, 158, 104, (82, 132, 132))
+    ellipse(148, 782, 158, 104, (104, 156, 152))
+    ellipse(148, 724, 158, 44, (82, 132, 132))
     ellipse(148, 720, 142, 37, CREAM)
     ellipse(120, 712, 86, 26, WHITE)
     ellipse(185, 718, 60, 20, (246, 238, 226))
-    capsule(215, 700, 300, 585, 13, WOOD_D)
-    ellipse(308, 572, 26, 38, WOOD, 1.0, -35)
-    # flour sack, right: bulging body, folded cuff, wheat patch
-    ellipse(888, 892, 118, 26, (120, 72, 44), 0.35)
-    ellipse(888, 802, 98, 92, (172, 128, 84))
-    ellipse(888, 796, 92, 88, (209, 168, 116))
-    polygon([(818, 724), (958, 724), (940, 656), (836, 656)], (186, 142, 94))
-    polygon([(830, 716), (946, 716), (936, 668), (840, 668)], (222, 184, 132))
+    capsule(215, 700, 300, 585, 13, (178, 134, 96), 0.85)
+    ellipse(308, 572, 26, 38, (198, 152, 108), 0.85, -35)
+    # flour sack, right: bulging body, folded cuff, wheat patch, all softened
+    ellipse(888, 892, 118, 26, (120, 72, 44), 0.28)
+    ellipse(888, 802, 98, 92, (198, 162, 120))
+    ellipse(888, 796, 92, 88, (224, 190, 144))
+    polygon([(818, 724), (958, 724), (940, 656), (836, 656)], (208, 172, 128))
+    polygon([(830, 716), (946, 716), (936, 668), (840, 668)], (234, 204, 160))
     ellipse(888, 660, 60, 27, WHITE)
     ellipse(862, 648, 38, 21, WHITE)
     ellipse(916, 652, 32, 17, (246, 238, 226))
-    rounded_rect(888, 812, 84, 76, 14, (232, 200, 152))
-    capsule(888, 846, 888, 786, 5, (172, 128, 84))
+    rounded_rect(888, 812, 84, 76, 14, (240, 216, 180))
+    capsule(888, 846, 888, 786, 5, (198, 162, 120))
     for dy in (0, 16, 32):
-        capsule(888, 800 + dy, 866, 786 + dy, 5, (196, 152, 104))
-        capsule(888, 800 + dy, 910, 786 + dy, 5, (196, 152, 104))
+        capsule(888, 800 + dy, 866, 786 + dy, 5, (216, 182, 138))
+        capsule(888, 800 + dy, 910, 786 + dy, 5, (216, 182, 138))
 
 
 def robot():
@@ -264,15 +264,15 @@ def robot():
     ellipse(588, 876, 52, 24, TEAL_XD)
     ellipse(438, 868, 52, 22, (58, 74, 84))
     ellipse(588, 868, 52, 22, (58, 74, 84))
-    # arms raised high, behind the loaf
-    for sx, hx, hy in ((392, 302, 264), (632, 734, 348)):
+    # arms angled up to grip the loaf's underside, behind the loaf
+    for sx, hx, hy in ((392, 330, 248), (632, 692, 256)):
         capsule(sx, 612, hx, hy, 34, INK)
         capsule(sx, 612, hx, hy, 27, TEAL)
         capsule(sx, 612, (sx + hx) / 2, (612 + hy) / 2, 27, TEAL_D, 0.35)
     # body, chest puffed
     ellipse(512, 668, 162, 158, INK)
     ellipse(512, 664, 154, 150, TEAL)
-    ellipse(462, 600, 92, 96, (122, 205, 198), 0.8)
+    ellipse(462, 600, 92, 96, (122, 205, 198), 0.45)
     # neck ring
     rounded_rect(512, 540, 150, 42, 20, TEAL_D)
     # apron
@@ -285,10 +285,17 @@ def robot():
     circle(492, 742, 13, PINK)
     circle(512, 742, 13, PINK)
     polygon([(479, 748), (525, 748), (502, 778)], PINK)
-    # flour handprint on the apron
-    ellipse(448, 668, 24, 28, WHITE, 0.85, -18)
-    for dx, dy in ((-26, -34), (-9, -42), (9, -42), (25, -32)):
-        capsule(448 + dx * 0.5, 650, 448 + dx, 668 + dy, 8, WHITE, 0.85)
+    # big flour handprint slapped on the apron, plus a smear
+    ellipse(450, 675, 33, 39, (230, 212, 186), 0.85, -18)
+    ellipse(446, 670, 33, 39, WHITE, 0.9, -18)
+    for dx, dy in ((-36, -48), (-13, -58), (12, -58), (34, -44)):
+        capsule(446 + dx * 0.5, 646, 446 + dx, 670 + dy, 11, WHITE, 0.9)
+    ellipse(528, 648, 34, 12, WHITE, 0.35, 24)
+    ellipse(566, 716, 24, 10, WHITE, 0.35, -30)
+    # flour dusted over both shoulders, in scruffy little clusters
+    for x, y, r in ((400, 582, 14), (420, 594, 10), (388, 598, 9),
+                    (626, 582, 14), (606, 594, 10), (638, 598, 9)):
+        circle(x, y, r, WHITE, 0.55)
     # head
     ellipse(512, 428, 178, 158, INK)
     ellipse(512, 424, 170, 150, CREAM)
@@ -310,9 +317,9 @@ def robot():
     band2 = [rot_pt(hx + dx, hy + dy, hx, hy, -18)
              for dx, dy in ((-78, 26), (78, 26), (74, 48), (-74, 48))]
     polygon(band2, WHITE)
-    # flour cap patches on the head
-    ellipse(585, 302, 62, 30, WHITE, 0.9, 14)
-    ellipse(628, 330, 40, 22, WHITE, 0.85, 30)
+    # a scruff of flour caught on top of the head
+    for x, y, r in ((592, 306, 16), (618, 318, 12), (570, 318, 10)):
+        circle(x, y, r, WHITE, 0.7)
     # cheeks, one with a flour smudge
     ellipse(402, 492, 40, 26, PINK, 0.75)
     ellipse(622, 492, 40, 26, PINK, 0.75)
@@ -330,72 +337,102 @@ def robot():
 
 
 def loaf():
-    cx, cy, tilt = 512, 205, 9
+    # A tall, thick boule held clear above the hat: ballooned dome on the
+    # left, slumped shoulder and a drooping flap on the right. Narrower
+    # and much deeper than a flat disc, so it reads as bread, not a hat.
+    cx, cy, tilt = 500, 146, 7
     parts = [  # local dx, dy, rx, ry, extra rot
-        (-172, -30, 192, 112, 0),     # ballooned left side
-        (28, 0, 204, 92, 0),          # middle
-        (220, 42, 148, 56, 0),        # squashed flat right side
-        (326, 86, 78, 38, 24),        # drooping flap
-        (-258, 34, 102, 72, 0),
-        (-84, 52, 124, 60, 0),        # sagging belly
+        (-118, -12, 148, 102, 0),     # ballooned left dome
+        (34, -2, 146, 92, 0),         # tall middle
+        (158, 30, 104, 68, 6),        # slumped right shoulder
+        (228, 80, 60, 40, 30),        # drooping flap
+        (-196, 34, 84, 60, -8),       # left cheek bulge
+        (-30, 50, 128, 58, 0),        # belly sagging lowest at centre
     ]
-    # soft shadow the loaf casts on the head
-    ellipse(530, 306, 240, 38, (150, 100, 70), 0.25)
-    for layer, col, dy, grow in ((0, CRUST_XD, 14, 7), (1, CRUST, 0, 0)):
+    # soft shadow the loaf casts on the forehead below
+    ellipse(520, 298, 205, 28, (150, 100, 70), 0.16)
+    for layer, col, dy, grow in ((0, CRUST_XD, 6, 5), (1, CRUST, 0, 0)):
         for dx, dyy, rx, ry, extra in parts:
             px, py = rot_pt(cx + dx, cy + dyy + dy, cx, cy, tilt)
             ellipse(px, py, rx + grow, ry + grow, col, 1.0, tilt + extra)
-    # darker baked underside
+    # darker baked underside, giving the loaf its thickness
     for dx, dyy, rx, ry, extra in parts:
-        px, py = rot_pt(cx + dx, cy + dyy + 52, cx, cy, tilt)
-        ellipse(px, py, rx * 0.92, ry * 0.62, CRUST_D, 0.55, tilt + extra)
-    # golden top light
-    for dx, dyy, rx, ry, extra in parts[:3]:
-        px, py = rot_pt(cx + dx - 14, cy + dyy - 30, cx, cy, tilt)
-        ellipse(px, py, rx * 0.72, ry * 0.58, CRUST_L, 0.8, tilt + extra)
-    px, py = rot_pt(cx - 214, cy - 84, cx, cy, tilt)
-    ellipse(px, py, 92, 42, (248, 196, 116), 0.85, tilt - 12)
-    # the great uneven score slash
+        px, py = rot_pt(cx + dx, cy + dyy + 44, cx, cy, tilt)
+        ellipse(px, py, rx * 0.9, ry * 0.6, CRUST_D, 0.5, tilt + extra)
+    # shadowed slump on the right, bright dome on the left
+    px, py = rot_pt(cx + 196, cy + 62, cx, cy, tilt)
+    ellipse(px, py, 78, 52, CRUST_D, 0.45, tilt + 18)
+    for dx, dyy, rx, ry, extra in parts[:2]:
+        px, py = rot_pt(cx + dx - 16, cy + dyy - 34, cx, cy, tilt)
+        ellipse(px, py, rx * 0.6, ry * 0.48, CRUST_L, 0.55, tilt + extra)
+    px, py = rot_pt(cx - 168, cy - 80, cx, cy, tilt)
+    ellipse(px, py, 74, 34, (248, 196, 116), 0.7, tilt - 14)
+    # the great uneven score slash: dark cut, pale crumb, crisp raised ear
     pts = [rot_pt(cx + x, cy + y, cx, cy, tilt)
-           for x, y in ((-248, -44), (-84, -118), (128, -40))]
-    curve(pts[0], pts[1], pts[2], 17, 8, CRUST_D, 0.85)
+           for x, y in ((-184, -28), (-58, -100), (76, -72))]
+    curve(pts[0], pts[1], pts[2], 13, 6, CRUST_D, 0.9)
     pts = [rot_pt(cx + x, cy + y, cx, cy, tilt)
-           for x, y in ((-244, -36), (-82, -108), (124, -32))]
-    curve(pts[0], pts[1], pts[2], 12, 6, (246, 214, 160))
-    # big air holes on the front
-    for dx, dy, rx, ry in ((-204, 34, 30, 16), (-70, 52, 23, 12),
-                           (82, 40, 26, 14), (198, 56, 17, 10)):
+           for x, y in ((-180, -20), (-56, -90), (72, -64))]
+    curve(pts[0], pts[1], pts[2], 8, 4, (248, 220, 168))
+    pts = [rot_pt(cx + x, cy + y, cx, cy, tilt)
+           for x, y in ((-186, -44), (-62, -114), (70, -86))]
+    curve(pts[0], pts[1], pts[2], 7, 3, CRUST_XD, 0.85)
+    pts = [rot_pt(cx + x, cy + y, cx, cy, tilt)
+           for x, y in ((-188, -52), (-66, -122), (64, -94))]
+    curve(pts[0], pts[1], pts[2], 4, 2, (252, 214, 150), 0.9)
+    # a few toasted spots and air holes low on the front
+    for dx, dy, rx, ry in ((-176, 58, 24, 13), (-38, 72, 19, 10),
+                           (96, 66, 21, 11)):
         px, py = rot_pt(cx + dx, cy + dy, cx, cy, tilt)
-        ellipse(px, py, rx, ry, CRUST_XD, 0.55, tilt)
+        ellipse(px, py, rx, ry, CRUST_XD, 0.5, tilt)
         px, py = rot_pt(cx + dx, cy + dy + 3, cx, cy, tilt)
-        ellipse(px, py, rx * 0.72, ry * 0.6, CRUST_D, 0.65, tilt)
+        ellipse(px, py, rx * 0.7, ry * 0.58, CRUST_D, 0.6, tilt)
         px, py = rot_pt(cx + dx - 2, cy + dy - ry + 3, cx, cy, tilt)
-        ellipse(px, py, rx * 0.7, 5, (248, 206, 148), 0.8, tilt)
-    # flour dusting along the top: soft wash, then speckle clusters
-    for dx, dy, rx, ry in ((-216, -88, 80, 24), (-78, -100, 88, 24),
-                           (62, -66, 72, 20), (182, -24, 52, 16)):
+        ellipse(px, py, rx * 0.68, 5, (248, 206, 148), 0.8, tilt)
+    # flour dusting settled on top: soft wash, then a sparse speckle
+    for dx, dy, rx, ry in ((-172, -88, 60, 17), (-44, -104, 68, 17),
+                           (74, -74, 50, 14), (168, -30, 36, 11)):
         px, py = rot_pt(cx + dx, cy + dy, cx, cy, tilt)
-        ellipse(px, py, rx, ry, (255, 248, 234), 0.3, tilt - 6)
+        ellipse(px, py, rx, ry, (255, 248, 234), 0.2, tilt - 6)
     seed = 987654
-    for _ in range(90):
+    for _ in range(26):
         seed = (seed * 1103515245 + 12345) % (2 ** 31)
-        dx = -330 + seed % 660
+        dx = -238 + seed % 430
         seed = (seed * 1103515245 + 12345) % (2 ** 31)
-        dy = -128 + seed % 120 - abs(dx) // 6
+        dy = -118 + seed % 44 + abs(dx + 40) // 7
         px, py = rot_pt(cx + dx, cy + dy, cx, cy, tilt)
-        circle(px, py, 3 + seed % 6, WHITE, 0.55)
+        circle(px, py, 2 + seed % 4, WHITE, 0.5)
 
 
 def flour_and_hands():
-    # hands gripping the underside of the loaf
-    for x, y in ((302, 264), (734, 348)):
+    # flour ON the robot: forehead, cheek, ear discs, both arms
+    for x, y, r in ((606, 326, 15), (632, 338, 11), (584, 338, 9)):
+        circle(x, y, r, WHITE, 0.65)
+    ellipse(632, 480, 34, 17, WHITE, 0.85, -22)
+    ellipse(388, 468, 26, 14, WHITE, 0.45, 20)
+    circle(338, 424, 14, WHITE, 0.5)
+    circle(686, 424, 14, WHITE, 0.5)
+    for x, y, r in ((343, 328, 12), (350, 352, 10), (338, 374, 8),
+                    (685, 328, 12), (678, 352, 10), (690, 374, 8),
+                    (358, 420, 9), (670, 420, 9)):
+        circle(x, y, r, WHITE, 0.5)
+    # hands visibly gripping the loaf's underside, fingers curled up
+    # over the front crust, floury palms
+    for x, y, lean in ((330, 250, -1), (692, 258, 1)):
         circle(x, y, 37, INK)
         circle(x, y, 31, CREAM)
         for dx in (-18, 0, 18):
-            capsule(x + dx, y - 6, x + dx * 1.15, y - 34, 10, CREAM)
-        ellipse(x - 8, y + 6, 20, 14, WHITE, 0.9)
-    # tiny chef hat peeking out under the loaf, tilted with effort
-    hx, hy = 382, 330
+            capsule(x + dx, y - 8, x + dx * 1.15 + lean * 3, y - 33, 11, INK)
+            capsule(x + dx, y - 8, x + dx * 1.15 + lean * 3, y - 33, 8, CREAM)
+        capsule(x - lean * 26, y + 14, x - lean * 44, y - 12, 10, INK)
+        capsule(x - lean * 26, y + 14, x - lean * 44, y - 12, 7, CREAM)
+        ellipse(x - 6, y + 8, 22, 15, WHITE, 0.95)
+        ellipse(x + 12, y - 14, 13, 9, WHITE, 0.8)
+        # one small flour puff escaping at each grip
+        for dx, dy, r in ((-52, -18, 15), (-70, 6, 11), (50, -26, 12)):
+            circle(x + lean * dx, y + dy, r, WHITE, 0.32)
+    # tiny chef hat clear below the loaf, tilted with effort
+    hx, hy = 386, 340
     for dx, dy, r in ((-40, 4, 32), (0, -20, 40), (40, 2, 32), (-18, -26, 30), (22, -28, 30)):
         px, py = rot_pt(hx + dx, hy + dy, hx, hy, -20)
         circle(px, py, r + 4, (206, 192, 172))
@@ -407,21 +444,23 @@ def flour_and_hands():
              for dx, dy in ((-62, 20), (62, 20), (59, 38), (-59, 38))]
     polygon(band2, WHITE)
     ellipse(hx - 18, hy - 30, 30, 14, (246, 238, 226), 0.9, -20)
-    # flour puffs at the feet, flattened into the board
-    ellipse(512, 892, 235, 30, WHITE, 0.6)
+    # flour puffs at the feet and dusting on the shoes
+    ellipse(512, 892, 235, 30, WHITE, 0.55)
     for x, y, r in ((376, 894, 46), (452, 906, 38), (586, 906, 40),
                     (662, 892, 36)):
         ellipse(x, y, r, r * 0.42, WHITE, 0.9)
-    # sparse flour speckles in the air
+    ellipse(432, 862, 34, 12, WHITE, 0.75, -8)
+    ellipse(592, 862, 34, 12, WHITE, 0.75, 8)
+    # just a whisper of flour still in the air
     seed = 1234567
-    for _ in range(70):
+    for _ in range(18):
         seed = (seed * 1103515245 + 12345) % (2 ** 31)
         x = 120 + seed % 784
         seed = (seed * 1103515245 + 12345) % (2 ** 31)
-        y = 90 + seed % 760
-        if 330 < x < 694 and 260 < y < 580:
+        y = 90 + seed % 700
+        if 320 < x < 704 and 240 < y < 600:
             continue
-        circle(x, y, 3 + seed % 5, WHITE, 0.65)
+        circle(x, y, 2 + seed % 4, WHITE, 0.45)
 
 
 def downsample():
