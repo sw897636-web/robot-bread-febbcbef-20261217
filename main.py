@@ -264,8 +264,9 @@ def robot():
     ellipse(588, 876, 52, 24, TEAL_XD)
     ellipse(438, 868, 52, 22, (58, 74, 84))
     ellipse(588, 868, 52, 22, (58, 74, 84))
-    # arms angled up to grip the loaf's underside, behind the loaf
-    for sx, hx, hy in ((392, 330, 248), (632, 692, 256)):
+    # arms angled up to grip the loaf's underside, behind the loaf:
+    # left arm reaches high, right arm sags under the drooping end
+    for sx, hx, hy in ((392, 288, 220), (632, 712, 320)):
         capsule(sx, 612, hx, hy, 34, INK)
         capsule(sx, 612, hx, hy, 27, TEAL)
         capsule(sx, 612, (sx + hx) / 2, (612 + hy) / 2, 27, TEAL_D, 0.35)
@@ -337,17 +338,18 @@ def robot():
 
 
 def loaf():
-    # A tall, thick boule held clear above the hat: ballooned dome on the
-    # left, slumped shoulder and a drooping flap on the right. Narrower
-    # and much deeper than a flat disc, so it reads as bread, not a hat.
-    cx, cy, tilt = 500, 146, 7
+    # A thick boule hoisted like a trophy but listing drunkenly: the
+    # whole loaf tilts hard, its left dome ballooned high while the
+    # right end is squashed flat and droops in a flap beside the ear.
+    # Still deep and rounded, so it reads as bread, not a pancake.
+    cx, cy, tilt = 498, 164, 14
     parts = [  # local dx, dy, rx, ry, extra rot
-        (-118, -12, 148, 102, 0),     # ballooned left dome
-        (34, -2, 146, 92, 0),         # tall middle
-        (158, 30, 104, 68, 6),        # slumped right shoulder
-        (228, 80, 60, 40, 30),        # drooping flap
-        (-196, 34, 84, 60, -8),       # left cheek bulge
-        (-30, 50, 128, 58, 0),        # belly sagging lowest at centre
+        (-151, -20, 170, 106, 0),     # ballooned left dome, riding high
+        (35, -6, 161, 90, 0),         # tall middle
+        (191, 42, 114, 58, 8),        # right shoulder squashed flat
+        (276, 92, 72, 42, 38),        # drooping flap hanging low
+        (-241, 22, 96, 62, -8),       # left cheek bulge
+        (-40, 46, 141, 56, 0),        # belly sagging toward centre
     ]
     # soft shadow the loaf casts on the forehead below
     ellipse(520, 298, 205, 28, (150, 100, 70), 0.16)
@@ -395,13 +397,13 @@ def loaf():
         px, py = rot_pt(cx + dx, cy + dy, cx, cy, tilt)
         ellipse(px, py, rx, ry, (255, 248, 234), 0.2, tilt - 6)
     seed = 987654
-    for _ in range(26):
+    for _ in range(64):
         seed = (seed * 1103515245 + 12345) % (2 ** 31)
-        dx = -238 + seed % 430
+        dx = -248 + seed % 460
         seed = (seed * 1103515245 + 12345) % (2 ** 31)
-        dy = -118 + seed % 44 + abs(dx + 40) // 7
+        dy = -122 + seed % 52 + abs(dx + 40) // 7
         px, py = rot_pt(cx + dx, cy + dy, cx, cy, tilt)
-        circle(px, py, 2 + seed % 4, WHITE, 0.5)
+        circle(px, py, 2 + seed % 5, WHITE, 0.65)
 
 
 def flour_and_hands():
@@ -409,16 +411,19 @@ def flour_and_hands():
     for x, y, r in ((606, 326, 15), (632, 338, 11), (584, 338, 9)):
         circle(x, y, r, WHITE, 0.65)
     ellipse(632, 480, 34, 17, WHITE, 0.85, -22)
-    ellipse(388, 468, 26, 14, WHITE, 0.45, 20)
+    ellipse(392, 472, 30, 15, WHITE, 0.7, 20)
+    ellipse(512, 300, 52, 18, WHITE, 0.55, -6)
+    ellipse(452, 322, 34, 13, WHITE, 0.5, 14)
     circle(338, 424, 14, WHITE, 0.5)
     circle(686, 424, 14, WHITE, 0.5)
-    for x, y, r in ((343, 328, 12), (350, 352, 10), (338, 374, 8),
-                    (685, 328, 12), (678, 352, 10), (690, 374, 8),
+    for x, y, r in ((326, 272, 12), (334, 298, 10), (338, 352, 9),
+                    (686, 372, 12), (678, 396, 10), (690, 352, 8),
                     (358, 420, 9), (670, 420, 9)):
-        circle(x, y, r, WHITE, 0.5)
+        circle(x, y, r, WHITE, 0.55)
     # hands visibly gripping the loaf's underside, fingers curled up
-    # over the front crust, floury palms
-    for x, y, lean in ((330, 250, -1), (692, 258, 1)):
+    # over the front crust, floury palms: left hand high under the
+    # ballooned dome, right hand low, straining under the droop
+    for x, y, lean in ((288, 222, -1), (712, 322, 1)):
         circle(x, y, 37, INK)
         circle(x, y, 31, CREAM)
         for dx in (-18, 0, 18):
@@ -451,16 +456,34 @@ def flour_and_hands():
         ellipse(x, y, r, r * 0.42, WHITE, 0.9)
     ellipse(432, 862, 34, 12, WHITE, 0.75, -8)
     ellipse(592, 862, 34, 12, WHITE, 0.75, 8)
-    # just a whisper of flour still in the air
+    # flour everywhere: a proper baking disaster, still hanging in
+    # the air. Specks cluster thickest around the loaf and the grips,
+    # then thin out down past the robot toward the counter.
     seed = 1234567
-    for _ in range(18):
+
+    def rnd(n):
+        nonlocal seed
         seed = (seed * 1103515245 + 12345) % (2 ** 31)
-        x = 120 + seed % 784
-        seed = (seed * 1103515245 + 12345) % (2 ** 31)
-        y = 90 + seed % 700
-        if 320 < x < 704 and 240 < y < 600:
+        return seed % n
+
+    for _ in range(110):  # dense cloud around the loaf
+        x = 150 + rnd(730)
+        y = 14 + rnd(360)
+        # keep the face itself readable through the cloud
+        if 360 < x < 664 and 300 < y < 560:
             continue
-        circle(x, y, 2 + seed % 4, WHITE, 0.45)
+        circle(x, y, 2 + rnd(5), WHITE, 0.55 + rnd(40) / 100)
+    for _ in range(56):  # sparser fallout around the body and props
+        x = 60 + rnd(904)
+        y = 380 + rnd(430)
+        if 380 < x < 644 and y < 580:
+            continue
+        circle(x, y, 2 + rnd(4), WHITE, 0.4 + rnd(35) / 100)
+    # little puffs bursting off both grips and the droop's tip
+    for x, y, r in ((258, 176, 17), (238, 208, 12), (288, 148, 11),
+                    (748, 272, 16), (770, 306, 12), (726, 238, 10),
+                    (712, 362, 13), (736, 388, 9)):
+        circle(x, y, r, WHITE, 0.35)
 
 
 def downsample():
